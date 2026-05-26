@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown, Phone, Download, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetClose } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { useRouter, NAV_STRUCTURE } from '@/data/router';
 import { IMAGES } from '@/data/images';
 
@@ -30,7 +30,7 @@ const iconMap: Record<string, React.ReactNode> = {
 };
 
 export default function Header() {
-  const { currentPath, navigate } = useRouter();
+  const { navigate } = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -110,7 +110,7 @@ export default function Header() {
             </button>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-1">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
               {navKeys.map((key) => {
                 const section = NAV_STRUCTURE[key];
                 const isActive = activeDropdown === key;
@@ -122,7 +122,7 @@ export default function Header() {
                     onMouseLeave={handleDropdownLeave}
                   >
                     <button
-                      className={`px-3 py-2 text-xs font-semibold tracking-wider uppercase transition-colors flex items-center gap-1 ${
+                      className={`px-2 xl:px-3 py-2 text-[11px] xl:text-xs font-semibold tracking-wide xl:tracking-wider uppercase transition-colors flex items-center gap-1 whitespace-nowrap ${
                         isActive
                           ? 'text-[#1a1a1a]'
                           : 'text-[#6b6b6b] hover:text-[#1a1a1a]'
@@ -211,16 +211,6 @@ export default function Header() {
                 );
               })}
             </nav>
-
-            {/* Desktop CTA */}
-            <div className="hidden lg:flex items-center gap-3">
-              <Button
-                onClick={() => setShowAppointment(true)}
-                className="bg-[#1a1a1a] hover:bg-[#333] text-white text-xs font-semibold tracking-wider uppercase px-5 h-10"
-              >
-                Book Appointment
-              </Button>
-            </div>
 
             {/* Mobile Menu Button */}
             <div className="flex items-center gap-2 lg:hidden">
