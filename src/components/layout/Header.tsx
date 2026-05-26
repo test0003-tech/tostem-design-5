@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ChevronDown, Phone, Download, Calendar } from 'lucide-react';
+import { Menu, X, ChevronDown, Phone, Download, Calendar, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { useRouter, NAV_STRUCTURE } from '@/data/router';
@@ -38,7 +38,7 @@ export default function Header() {
   const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleScroll = () => setScrolled(window.scrollY > 80);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -62,42 +62,13 @@ export default function Header() {
 
   return (
     <>
-      {/* Top Bar */}
-      <div className="bg-[#1a1a1a] text-white text-xs py-2 px-4 hidden md:block">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <div className="flex items-center gap-4">
-            <a href="tel:18001036855" className="flex items-center gap-1 hover:text-gray-300 transition-colors">
-              <Phone className="w-3 h-3" />
-              Toll Free: 18001036855
-            </a>
-            <span className="text-gray-500">|</span>
-            <a href="mailto:support.lwsindia@lixil.com" className="hover:text-gray-300 transition-colors">
-              support.lwsindia@lixil.com
-            </a>
-          </div>
-          <div className="flex items-center gap-4">
-            <button
-              onClick={() => setShowAppointment(true)}
-              className="flex items-center gap-1 hover:text-gray-300 transition-colors"
-            >
-              <Calendar className="w-3 h-3" />
-              Book Appointment
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Header */}
-      <header
-        className={`sticky top-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-lg'
-            : 'bg-white shadow-sm'
-        }`}
-      >
+      {/* ============================================ */}
+      {/* DIV 1: Brand Row - Logo + Contact + CTA     */}
+      {/* ============================================ */}
+      <div className={`bg-white border-b border-gray-100 transition-all duration-300 ${scrolled ? 'py-2' : 'py-3'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 lg:h-20">
-            {/* Logo */}
+          <div className="flex items-center justify-between">
+            {/* Left: Logo */}
             <button
               onClick={() => handleNavClick('/')}
               className="flex items-center gap-3 shrink-0"
@@ -105,127 +76,162 @@ export default function Header() {
               <img
                 src={IMAGES.logo}
                 alt="TOSTEM India"
-                className="h-10 lg:h-12 w-auto"
+                className={`w-auto transition-all duration-300 ${scrolled ? 'h-9' : 'h-12'}`}
               />
             </button>
 
-            {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
-              {navKeys.map((key) => {
-                const section = NAV_STRUCTURE[key];
-                const isActive = activeDropdown === key;
-                return (
-                  <div
-                    key={key}
-                    className="relative"
-                    onMouseEnter={() => handleDropdownEnter(key)}
-                    onMouseLeave={handleDropdownLeave}
-                  >
-                    <button
-                      className={`px-2 xl:px-3 py-2 text-[11px] xl:text-xs font-semibold tracking-wide xl:tracking-wider uppercase transition-colors flex items-center gap-1 whitespace-nowrap ${
-                        isActive
-                          ? 'text-[#1a1a1a]'
-                          : 'text-[#6b6b6b] hover:text-[#1a1a1a]'
-                      }`}
-                    >
-                      {section.label}
-                      <ChevronDown
-                        className={`w-3 h-3 transition-transform duration-200 ${
-                          isActive ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
+            {/* Center: Contact Info (desktop only) */}
+            <div className="hidden lg:flex items-center gap-6">
+              <a href="tel:18001036855" className="flex items-center gap-2 text-sm text-[#6b6b6b] hover:text-[#1a1a1a] transition-colors">
+                <div className="w-8 h-8 rounded-full bg-[#f5f5f5] flex items-center justify-center">
+                  <Phone className="w-4 h-4 text-[#1a1a1a]" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-[10px] text-[#999] uppercase tracking-wider font-medium">Toll Free</span>
+                  <span className="text-xs font-semibold text-[#1a1a1a]">18001036855</span>
+                </div>
+              </a>
+              <a href="mailto:support.lwsindia@lixil.com" className="flex items-center gap-2 text-sm text-[#6b6b6b] hover:text-[#1a1a1a] transition-colors">
+                <div className="w-8 h-8 rounded-full bg-[#f5f5f5] flex items-center justify-center">
+                  <Mail className="w-4 h-4 text-[#1a1a1a]" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-[10px] text-[#999] uppercase tracking-wider font-medium">Email</span>
+                  <span className="text-xs font-semibold text-[#1a1a1a]">support.lwsindia@lixil.com</span>
+                </div>
+              </a>
+            </div>
 
-                    <AnimatePresence>
-                      {isActive && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: 8 }}
-                          transition={{ duration: 0.2 }}
-                          className="absolute top-full left-1/2 -translate-x-1/2 pt-2"
-                        >
-                          <div className="bg-white rounded-lg shadow-2xl border border-gray-100 py-4 min-w-[280px] max-w-[800px]">
-                            {key === 'product' ? (
-                              <div className="grid grid-cols-3 gap-1 p-2">
-                                {section.children.map((child: Record<string, unknown>) => {
-                                  const childData = child as { path: string; label: string; subChildren?: Array<{ path: string; label: string }>; series?: Array<{ path: string; label: string }> };
-                                  return (
-                                    <div key={childData.path} className="p-3">
-                                      <button
-                                        onClick={() => handleNavClick(childData.path)}
-                                        className="flex items-center gap-2 font-semibold text-sm text-[#1a1a1a] hover:text-[#1a1a1a] mb-2 transition-colors"
-                                      >
-                                        {iconMap[childData.label] || null}
-                                        {childData.label}
-                                      </button>
-                                      {childData.subChildren && (
-                                        <div className="space-y-1 ml-7">
-                                          {childData.subChildren.map((sub) => (
-                                            <button
-                                              key={sub.path}
-                                              onClick={() => handleNavClick(sub.path)}
-                                              className="block text-xs text-[#6b6b6b] hover:text-[#1a1a1a] transition-colors py-0.5"
-                                            >
-                                              {sub.label}
-                                            </button>
-                                          ))}
-                                        </div>
-                                      )}
-                                      {childData.series && childData.series.length > 0 && (
-                                        <div className="mt-2 ml-7 pt-2 border-t border-gray-100">
-                                          <p className="text-[10px] font-semibold text-[#6b6b6b] uppercase tracking-wider mb-1">Series</p>
-                                          {childData.series.map((s) => (
-                                            <button
-                                              key={s.path}
-                                              onClick={() => handleNavClick(s.path)}
-                                              className="block text-xs text-[#6b6b6b] hover:text-[#1a1a1a] transition-colors py-0.5"
-                                            >
-                                              {s.label}
-                                            </button>
-                                          ))}
-                                        </div>
-                                      )}
-                                    </div>
-                                  );
-                                })}
-                              </div>
-                            ) : (
-                              <div className="p-2 space-y-0.5">
-                                {section.children.map((child: { path: string; label: string }) => (
-                                  <button
-                                    key={child.path}
-                                    onClick={() => handleNavClick(child.path)}
-                                    className="block w-full text-left px-4 py-2.5 text-sm text-[#6b6b6b] hover:text-[#1a1a1a] hover:bg-gray-50 rounded-md transition-colors"
-                                  >
-                                    {child.label}
-                                  </button>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-            </nav>
-
-            {/* Mobile Menu Button */}
-            <div className="flex items-center gap-2 lg:hidden">
+            {/* Right: Book Appointment + Mobile Menu */}
+            <div className="flex items-center gap-3">
+              <Button
+                onClick={() => setShowAppointment(true)}
+                className="hidden sm:flex bg-[#1a1a1a] hover:bg-[#333] text-white text-xs font-semibold tracking-wider uppercase px-5 h-10 rounded-md"
+              >
+                <Calendar className="w-4 h-4 mr-2" />
+                Book Appointment
+              </Button>
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={() => setMobileOpen(true)}
-                className="text-[#1a1a1a]"
+                className="lg:hidden text-[#1a1a1a]"
               >
                 <Menu className="w-6 h-6" />
               </Button>
             </div>
           </div>
         </div>
-      </header>
+      </div>
+
+      {/* ============================================ */}
+      {/* DIV 2: Navigation Bar - Full width nav       */}
+      {/* ============================================ */}
+      <nav className={`sticky top-0 z-40 bg-white transition-all duration-300 ${scrolled ? 'shadow-lg' : 'shadow-sm'}`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="hidden lg:flex items-center justify-center gap-0.5 h-12">
+            {navKeys.map((key) => {
+              const section = NAV_STRUCTURE[key];
+              const isActive = activeDropdown === key;
+              return (
+                <div
+                  key={key}
+                  className="relative"
+                  onMouseEnter={() => handleDropdownEnter(key)}
+                  onMouseLeave={handleDropdownLeave}
+                >
+                  <button
+                    className={`px-3 xl:px-4 py-2 text-[11px] xl:text-xs font-semibold tracking-wide xl:tracking-wider uppercase transition-colors flex items-center gap-1 whitespace-nowrap ${
+                      isActive
+                        ? 'text-[#1a1a1a]'
+                        : 'text-[#6b6b6b] hover:text-[#1a1a1a]'
+                    }`}
+                  >
+                    {section.label}
+                    <ChevronDown
+                      className={`w-3 h-3 transition-transform duration-200 ${
+                        isActive ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  <AnimatePresence>
+                    {isActive && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 8 }}
+                        transition={{ duration: 0.2 }}
+                        className="absolute top-full left-1/2 -translate-x-1/2 pt-2"
+                      >
+                        <div className="bg-white rounded-lg shadow-2xl border border-gray-100 py-4 min-w-[280px] max-w-[800px]">
+                          {key === 'product' ? (
+                            <div className="grid grid-cols-3 gap-1 p-2">
+                              {section.children.map((child: Record<string, unknown>) => {
+                                const childData = child as { path: string; label: string; subChildren?: Array<{ path: string; label: string }>; series?: Array<{ path: string; label: string }> };
+                                return (
+                                  <div key={childData.path} className="p-3">
+                                    <button
+                                      onClick={() => handleNavClick(childData.path)}
+                                      className="flex items-center gap-2 font-semibold text-sm text-[#1a1a1a] hover:text-[#1a1a1a] mb-2 transition-colors"
+                                    >
+                                      {iconMap[childData.label] || null}
+                                      {childData.label}
+                                    </button>
+                                    {childData.subChildren && (
+                                      <div className="space-y-1 ml-7">
+                                        {childData.subChildren.map((sub) => (
+                                          <button
+                                            key={sub.path}
+                                            onClick={() => handleNavClick(sub.path)}
+                                            className="block text-xs text-[#6b6b6b] hover:text-[#1a1a1a] transition-colors py-0.5"
+                                          >
+                                            {sub.label}
+                                          </button>
+                                        ))}
+                                      </div>
+                                    )}
+                                    {childData.series && childData.series.length > 0 && (
+                                      <div className="mt-2 ml-7 pt-2 border-t border-gray-100">
+                                        <p className="text-[10px] font-semibold text-[#6b6b6b] uppercase tracking-wider mb-1">Series</p>
+                                        {childData.series.map((s) => (
+                                          <button
+                                            key={s.path}
+                                            onClick={() => handleNavClick(s.path)}
+                                            className="block text-xs text-[#6b6b6b] hover:text-[#1a1a1a] transition-colors py-0.5"
+                                          >
+                                            {s.label}
+                                          </button>
+                                        ))}
+                                      </div>
+                                    )}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          ) : (
+                            <div className="p-2 space-y-0.5">
+                              {section.children.map((child: { path: string; label: string }) => (
+                                <button
+                                  key={child.path}
+                                  onClick={() => handleNavClick(child.path)}
+                                  className="block w-full text-left px-4 py-2.5 text-sm text-[#6b6b6b] hover:text-[#1a1a1a] hover:bg-gray-50 rounded-md transition-colors"
+                                >
+                                  {child.label}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </nav>
 
       {/* Mobile Sheet */}
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
