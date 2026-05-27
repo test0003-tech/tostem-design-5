@@ -370,7 +370,7 @@ export function CTASection({ section }: { section: Section }) {
               <Button
                 key={i}
                 onClick={() => item.link && navigate(item.link)}
-                className="bg-[#1a1a1a] hover:bg-[#333] text-white px-8 h-12 font-semibold tracking-wider uppercase text-sm"
+                className="bg-white text-[#1a1a1a] hover:bg-gray-200 px-8 h-12 font-semibold tracking-wider uppercase text-sm border border-[#1a1a1a]"
               >
                 {item.title}
                 <ArrowRight className="w-4 h-4 ml-2" />

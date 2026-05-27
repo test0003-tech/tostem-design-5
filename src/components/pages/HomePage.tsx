@@ -241,8 +241,7 @@ export default function HomePage() {
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                   <Button
-                    variant="outline"
-                    className="border-white/30 text-white hover:bg-white/10 px-8 h-12 text-sm tracking-wider uppercase"
+                    className="bg-white text-[#1a1a1a] hover:bg-gray-200 px-8 h-12 font-semibold text-sm tracking-wider uppercase"
                     onClick={() => navigate('/get-quotation')}
                   >
                     Get Quotation
@@ -666,9 +665,8 @@ export default function HomePage() {
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
               <Button
-                variant="outline"
                 onClick={() => navigate('/contact')}
-                className="border-white/30 text-white hover:bg-white/10 px-8 h-12 text-sm tracking-wider uppercase"
+                className="bg-white text-[#1a1a1a] hover:bg-gray-200 px-8 h-12 font-semibold text-sm tracking-wider uppercase"
               >
                 Contact Us
               </Button>
